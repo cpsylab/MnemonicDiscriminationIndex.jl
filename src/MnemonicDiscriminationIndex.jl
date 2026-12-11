@@ -17,6 +17,18 @@ struct MDIResult{T, D}
     λ::T
 end
 
+function Base.show(io::IO, ::MIME"text/plain", x::MDIResult{T,D}) where {T, D}
+    println(io, "MDIResult{$T, $D}:")
+    println(io, "    params = $(x.params)")
+    println(io, "       auc = $(round(x.auc, digits=5))")
+    println(io, "   auc_err = $(round(x.auc_err, digits=5))")
+    println(io, "  startval = $(round(x.startval, digits=5))")
+    println(io, "    endval = $(round(x.endval, digits=5))")
+    println(io, "    domain = $(x.domain)")
+    println(io, "         Δ = $(round(x.Δ, digits=5))")
+    print(io, "         λ = $(round(x.λ, digits=5))")
+end
+
 function _fit_model(model, dissimilarities, responses, p0; ntries=10000, kwargs...)
     n_errs = 0
     # Try again with different initial parameter values until curve_fit returns
