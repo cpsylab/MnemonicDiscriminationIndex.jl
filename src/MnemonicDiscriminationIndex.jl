@@ -1,5 +1,6 @@
 module MnemonicDiscriminationIndex
 
+using ADTypes: AutoFiniteDiff
 using Distributions: Uniform
 using LsqFit: curve_fit
 using PrecompileTools: @setup_workload, @compile_workload
@@ -34,7 +35,7 @@ function _fit_model(model, dissimilarities, responses, p0; ntries=10000, kwargs.
     # Try again with different initial parameter values until curve_fit returns
     while true
         try
-            return curve_fit(model, dissimilarities, responses, p0(); autodiff = :finite, kwargs...)
+            return curve_fit(model, dissimilarities, responses, p0(); autodiff = AutoFiniteDiff(fdjtype = Val(:central)), kwargs...)
         catch e
             # These errors can happen through bad luck of the initial parameters
             if e isa DomainError || e isa ArgumentError || e isa InexactError
