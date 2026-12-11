@@ -22,7 +22,7 @@ function _fit_model(model, dissimilarities, responses, p0; ntries=10000, kwargs.
     # Try again with different initial parameter values until curve_fit returns
     while true
         try
-            return curve_fit(model, dissimilarities, responses, p0(); kwargs...)
+            return curve_fit(model, dissimilarities, responses, p0(); autodiff = :finite, kwargs...)
         catch e
             # These errors can happen through bad luck of the initial parameters
             if e isa DomainError || e isa ArgumentError || e isa InexactError
